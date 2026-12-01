@@ -441,12 +441,53 @@ input,textarea,select{font-family:inherit}
 .cl-card .status-row .badge{flex:1;justify-content:center}
 .cl-card .decide{padding:8px 14px;display:flex;gap:6px;border-top:1px solid var(--border)}
 .cl-card .decide .btn{flex:1;font-size:12px;padding:8px 6px}
-.cl-card .feedback{padding:8px 14px;border-top:1px solid var(--border)}
-.cl-card .feedback .fb-row{display:flex;gap:5px}
-.cl-card .feedback input.nm{flex:0 0 58px;padding:6px 7px;border:1px solid var(--border-2);border-radius:5px;font-size:11px}
-.cl-card .feedback input.msg{flex:1;padding:6px 8px;border:1px solid var(--border-2);border-radius:5px;font-size:11px;min-width:0}
-.cl-card .feedback input:focus{outline:none;border-color:var(--client)}
-.cl-card .feedback .btn{padding:5px 9px;font-size:11px}
+/* Client feedback area: comments always visible, big composer */
+.cl-card .fb-area{border-top:2px solid var(--client);background:#faf9ff}
+.cl-card .fb-area .fb-head{display:flex;align-items:center;gap:8px;padding:10px 14px 6px;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--client)}
+.cl-card .fb-area .fb-head .cnt{background:var(--client);color:#fff;border-radius:10px;padding:1px 7px;font-size:10px}
+.cl-card .fb-area .fb-head .open-n{background:#f59e0b;color:#111}
+.cl-card .fb-list{padding:0 14px 6px;display:flex;flex-direction:column;gap:8px;max-height:260px;overflow:auto}
+.cl-card .fb-list .comment{background:#fff;border:1px solid var(--border);border-radius:8px;padding:8px 10px}
+.cl-card .fb-list .comment.pending{border-style:dashed;border-color:#f59e0b}
+.cl-card .fb-list .comment.failed{border-color:#ef4444;background:#fef2f2}
+.cl-card .fb-list .dl{font-size:10px;font-weight:600;margin-top:4px;display:flex;align-items:center;gap:6px}
+.cl-card .fb-list .dl.ok{color:#166534}.cl-card .fb-list .dl.pending{color:#92400e}.cl-card .fb-list .dl.failed{color:#b91c1c}
+.cl-card .fb-list .dl button{border:1px solid #b91c1c;background:#fff;color:#b91c1c;border-radius:4px;font-size:10px;padding:1px 6px;cursor:pointer}
+.cl-card .fb-list .nocm{font-size:12px;color:var(--muted);padding:2px 0 4px}
+.cl-card .composer{padding:6px 14px 12px}
+.cl-card .composer textarea{width:100%;min-height:58px;padding:9px 10px;border:1.5px solid var(--border-2);border-radius:8px;font-size:13px;font-family:inherit;resize:vertical;background:#fff}
+.cl-card .composer textarea:focus{outline:none;border-color:var(--client);box-shadow:0 0 0 3px #ede9fe}
+.cl-card .composer textarea.hint{border-color:#f59e0b;box-shadow:0 0 0 3px #fef3c7}
+.cl-card .composer .crow{display:flex;align-items:center;gap:8px;margin-top:6px;flex-wrap:wrap}
+.cl-card .composer .as{font-size:11px;color:var(--muted);flex:1;min-width:0}
+.cl-card .composer .as b{color:var(--text)}
+.cl-card .composer .as a{color:var(--client);cursor:pointer;margin-left:4px}
+.cl-card .composer input.nm{flex:1;min-width:0;padding:7px 9px;border:1.5px solid var(--border-2);border-radius:6px;font-size:12px}
+.cl-card .composer input.nm:focus{outline:none;border-color:var(--client)}
+.cl-card .composer .btn{padding:8px 14px;font-size:12px;font-weight:700}
+.cl-card .composer .ask{font-size:12px;color:#92400e;background:#fef3c7;border-radius:6px;padding:6px 10px;margin-bottom:6px;font-weight:600}
+/* Agency: feedback inbox + card previews */
+.fb-inbox{display:flex;flex-direction:column;gap:14px;margin-top:16px}
+.fb-item{background:var(--card);border-radius:12px;box-shadow:var(--shadow);display:grid;grid-template-columns:120px 1fr;overflow:hidden}
+.fb-item .th{background:#111;position:relative;min-height:150px;cursor:pointer}
+.fb-item .th img,.fb-item .th video{width:100%;height:100%;object-fit:cover;position:absolute;inset:0}
+.fb-item .th .nm{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#666;font-size:11px}
+.fb-item .bd{padding:12px 16px;min-width:0}
+.fb-item .bd .top{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px}
+.fb-item .bd .top h4{font-size:15px;margin:0;flex:1;min-width:0}
+.fb-item .bd .top .meta{font-size:11px;color:var(--muted)}
+.fb-item .comment{margin-bottom:8px}
+.fb-item .comment:last-child{margin-bottom:0}
+.fb-item .allgood{font-size:12px;color:var(--muted);font-style:italic}
+.fb-tools{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:16px}
+.fb-tools .pill{border:1px solid var(--border-2);background:var(--card);border-radius:20px;padding:6px 12px;font-size:12.5px;cursor:pointer}
+.fb-tools .pill.on{background:#111;color:#fff;border-color:#111}
+.fb-tools .pill b{margin-left:4px}
+.fb-empty{background:var(--card);border-radius:12px;padding:40px;text-align:center;color:var(--muted);margin-top:16px}
+.board-card .cm-prev{margin-top:8px;background:#fffbeb;border-left:3px solid #f59e0b;border-radius:4px;padding:6px 8px;font-size:11.5px;line-height:1.4;color:#78350f;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.board-card .cm-prev b{color:#92400e}
+.board-card .cm-prev.done{background:#f0fdf4;border-left-color:#16a34a;color:#166534}
+@media(max-width:600px){.fb-item{grid-template-columns:90px 1fr}}
 .cl-card .expand{display:flex;align-items:center;justify-content:center;gap:5px;padding:7px;font-size:11px;font-weight:500;color:var(--client);background:var(--blue-light);cursor:pointer;border-top:1px solid var(--border);transition:background .15s}
 .cl-card .expand:hover{background:#dbeafe}
 .cl-card .expand .arrow{font-size:8px;transition:transform .2s;display:inline-block}
@@ -933,7 +974,8 @@ async function clientRefresh() {
   if (document.visibilityState !== 'visible' || clientBusy) return;
   const ae = document.activeElement; if (ae && (ae.tagName === 'INPUT' || ae.tagName === 'TEXTAREA' || ae.isContentEditable)) return;
   if ($('postModal')?.classList.contains('show') || document.querySelector('.fullview, .dayview')) return;
-  try { const d = await clientLoad(clientCalId, clientPin); if (!d || d.error) return; const sig = JSON.stringify(d); if (sig === clientSig) return; clientSig = sig; const open = [...document.querySelectorAll('.cl-card.open')].map(x => x.id); clientData = d; renderClient(); open.forEach(id => $(id)?.classList.add('open')); } catch (e) { }
+  await outboxFlush();
+  try { const d = await clientLoad(clientCalId, clientPin); if (!d || d.error) return; const sig = JSON.stringify(d); if (sig === clientSig) return; clientSig = sig; const open = [...document.querySelectorAll('.cl-card.open')].map(x => x.id); document.querySelectorAll('textarea[id^=msg-]').forEach(t => { if (t.value) clDrafts[t.id.slice(4)] = t.value; }); clientData = d; outboxInject(); renderClient(); open.forEach(id => $(id)?.classList.add('open')); } catch (e) { }
 }
 document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') clientRefresh(); });
 window.addEventListener('focus', () => clientRefresh());
@@ -949,10 +991,23 @@ async function internalOp(data) {
 }
 let clientBusy = 0;
 async function clientSend(postId, data) {
-  clientBusy++;
-  try { await fetch('/api/calendar-feedback', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ id: clientCalId, pin: clientPin, postId, ...data }) }); } catch (e) { }
-  clientBusy--; clientSig = '';
+  clientBusy++; let ok = false;
+  try { const r = await fetch('/api/calendar-feedback', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ id: clientCalId, pin: clientPin, postId, ...data }) }); ok = r.ok; } catch (e) { ok = false; }
+  clientBusy--; clientSig = ''; return ok;
 }
+// Outbox: a comment is kept on this device until the server confirms it, and retried on reload, reconnect and every refresh
+const outboxKey = () => 'rich_outbox_' + clientCalId;
+const outboxRead = () => { try { return JSON.parse(localStorage.getItem(outboxKey()) || '[]'); } catch (e) { return []; } };
+const outboxWrite = l => { try { localStorage.setItem(outboxKey(), JSON.stringify(l)); } catch (e) { } };
+let outboxFlushing = false;
+function outboxInject() { if (!clientData) return; outboxRead().forEach(it => { const p = (clientData.posts || []).find(x => x.id === it.postId); if (p) { p.feedback = p.feedback || { status: '', comments: [] }; if (!p.feedback.comments.some(c => c.d === it.d)) p.feedback.comments.push({ t: it.t, by: it.by, d: it.d, pending: true }); } }); }
+async function outboxFlush() {
+  if (outboxFlushing || !clientCalId || !clientPin) return; const l = outboxRead(); if (!l.length) return; outboxFlushing = true;
+  outboxInject();
+  for (const it of l.slice()) { const ok = await clientSend(it.postId, { comment: it.t, by: it.by, d: it.d }); if (ok) { outboxWrite(outboxRead().filter(x => x.d !== it.d)); const p = (clientData?.posts || []).find(x => x.id === it.postId); const cm = p && (p.feedback?.comments || []).find(x => x.d === it.d); if (cm) { delete cm.pending; delete cm.failed; cm.sent = true; } } else { const p = (clientData?.posts || []).find(x => x.id === it.postId); const cm = p && (p.feedback?.comments || []).find(x => x.d === it.d); if (cm) cm.failed = true; } }
+  outboxFlushing = false; if (clientData) renderClient();
+}
+window.addEventListener('online', () => outboxFlush());
 
 /* ================================================================
    MEDIA RENDERING (shared)
@@ -1063,7 +1118,7 @@ const copyShare = (kind, id) => shareHere();
 async function applyInternalRoute(q) {
   const cal = q.get('cal'); if (!cal || !calendars.find(c => c.id === cal)) { currentCalId = null; renderDashboard(); return; }
   suppressUrl = true; openCalendar(cal); suppressUrl = false;
-  const v = q.get('view'); if (['board', 'month', 'year', 'briefs', 'report', 'ads'].includes(v)) viewMode = v;
+  const v = q.get('view'); if (['board', 'month', 'year', 'briefs', 'report', 'ads', 'feedback'].includes(v)) viewMode = v;
   const m = parseMonth(q.get('m')); if (m) viewMonth = m;
   renderCalView();
   if (q.get('post') && getPost(getCal(), q.get('post'))) { const p = getPost(getCal(), q.get('post')); if (p.date && !q.get('m')) { viewMonth = new Date(p.date + 'T00:00:00'); viewMonth.setDate(1); renderCalView(); } editPost(q.get('post')); }
@@ -1203,16 +1258,16 @@ function renderCalView() {
   h += '<div class="int-wrap">';
   h += `<div class="int-hero"><h2>${esc(c.name)}</h2><p>Internal workspace. Upload content, send for client review, action their feedback, and re-submit revisions. PIN ${esc(c.pin || '')}.</p>
     <div class="steps"><div><span class="n">1</span>Build &amp; upload</div><div><span class="n">2</span>Send for review</div><div><span class="n">3</span>Action feedback</div><div><span class="n">4</span>Re-submit</div></div>
-    <div class="stats"><div><strong>${mp.length}</strong><span>Posts</span></div><div><strong>${cr}</strong><span>Creatives</span></div><div><strong style="color:#60a5fa">${withClient}</strong><span>With client</span></div><div><strong style="color:#4ade80">${ap}</strong><span>Approved</span></div><div><strong style="color:#fbbf24">${ch}</strong><span>Changes</span></div><div><strong style="color:#f87171">${un}</strong><span>Unresolved</span></div><div style="cursor:pointer" onclick="viewMode='ads';renderCalView()"><strong style="color:#fbbf24">${adsInMonth(allAds(getAds(c), getBriefs(c)), monthKey(y, m)).filter(a => (a.status || 'Delivered') === 'Delivered').length}</strong><span>Ads this month</span></div></div></div>`;
+    <div class="stats"><div><strong>${mp.length}</strong><span>Posts</span></div><div><strong>${cr}</strong><span>Creatives</span></div><div><strong style="color:#60a5fa">${withClient}</strong><span>With client</span></div><div><strong style="color:#4ade80">${ap}</strong><span>Approved</span></div><div><strong style="color:#fbbf24">${ch}</strong><span>Changes</span></div><div style="cursor:pointer" onclick="viewMode='feedback';renderCalView()"><strong style="color:#f87171">${un}</strong><span>Unresolved</span></div><div style="cursor:pointer" onclick="viewMode='ads';renderCalView()"><strong style="color:#fbbf24">${adsInMonth(allAds(getAds(c), getBriefs(c)), monthKey(y, m)).filter(a => (a.status || 'Delivered') === 'Delivered').length}</strong><span>Ads this month</span></div></div></div>`;
   if (briefsOn(c)) h += ganttHTML(getBriefs(c), 'openBrief', { showDone: false });
-  if (viewMode === 'year') h += yearView(c); else if (viewMode === 'board') h += boardView(c); else if (viewMode === 'briefs') h += briefsView(c); else if (viewMode === 'report') h += reportView(c); else if (viewMode === 'ads') h += adsView(c); else h += monthView(c);
+  if (viewMode === 'year') h += yearView(c); else if (viewMode === 'board') h += boardView(c); else if (viewMode === 'briefs') h += briefsView(c); else if (viewMode === 'report') h += reportView(c); else if (viewMode === 'ads') h += adsView(c); else if (viewMode === 'feedback') h += feedbackView(c); else h += monthView(c);
   h += '</div>';
   $('app').innerHTML = h;
   if (!$('postModal').classList.contains('show')) syncUrlInternal();
 }
 function calToolbar(c, extra) {
   const y = viewMonth.getFullYear(), m = viewMonth.getMonth();
-  return `<div class="int-cal-toolbar"><div class="left"><button class="month-nav" onclick="monthNav(-1)">&lsaquo;</button><h2>${MONTHS[m]} ${y}</h2><button class="month-nav" onclick="monthNav(1)">&rsaquo;</button><div class="view-tabs"><button class="${viewMode === 'board' ? 'active' : ''}" onclick="viewMode='board';renderCalView()">Review board</button><button class="${viewMode === 'month' ? 'active' : ''}" onclick="viewMode='month';renderCalView()">Calendar</button><button class="${viewMode === 'year' ? 'active' : ''}" onclick="viewMode='year';renderCalView()">Year</button><button class="${viewMode === 'ads' ? 'active' : ''}" onclick="viewMode='ads';renderCalView()">Ads</button><button class="${viewMode === 'report' ? 'active' : ''}" onclick="viewMode='report';renderCalView()">Report</button>${briefsOn(c) ? `<button class="${viewMode === 'briefs' ? 'active' : ''}" onclick="viewMode='briefs';renderCalView()">Ad requests${getBriefs(c).filter(b => b.status === 'Submitted' || briefUnresolved(b)).length ? ` <span class="ad-pill">${getBriefs(c).filter(b => b.status === 'Submitted' || briefUnresolved(b)).length}</span>` : ''}</button>` : ''}</div></div><div class="right">${extra || ''}<button class="btn sm primary" onclick="addPost()">+ Add post</button></div></div>`;
+  return `<div class="int-cal-toolbar"><div class="left"><button class="month-nav" onclick="monthNav(-1)">&lsaquo;</button><h2>${MONTHS[m]} ${y}</h2><button class="month-nav" onclick="monthNav(1)">&rsaquo;</button><div class="view-tabs"><button class="${viewMode === 'board' ? 'active' : ''}" onclick="viewMode='board';renderCalView()">Review board</button><button class="${viewMode === 'month' ? 'active' : ''}" onclick="viewMode='month';renderCalView()">Calendar</button><button class="${viewMode === 'year' ? 'active' : ''}" onclick="viewMode='year';renderCalView()">Year</button><button class="${viewMode === 'feedback' ? 'active' : ''}" onclick="viewMode='feedback';renderCalView()">Feedback${(() => { const n = (c.posts || []).reduce((t, p) => t + unresolved(getFb(c, p.id)), 0); return n ? ` <span class="ad-pill" style="background:#f59e0b;color:#111">${n}</span>` : ''; })()}</button><button class="${viewMode === 'ads' ? 'active' : ''}" onclick="viewMode='ads';renderCalView()">Ads</button><button class="${viewMode === 'report' ? 'active' : ''}" onclick="viewMode='report';renderCalView()">Report</button>${briefsOn(c) ? `<button class="${viewMode === 'briefs' ? 'active' : ''}" onclick="viewMode='briefs';renderCalView()">Ad requests${getBriefs(c).filter(b => b.status === 'Submitted' || briefUnresolved(b)).length ? ` <span class="ad-pill">${getBriefs(c).filter(b => b.status === 'Submitted' || briefUnresolved(b)).length}</span>` : ''}</button>` : ''}</div></div><div class="right">${extra || ''}<button class="btn sm primary" onclick="addPost()">+ Add post</button></div></div>`;
 }
 function monthNav(d) { viewMonth = new Date(viewMonth.getFullYear(), viewMonth.getMonth() + d, 1); renderCalView(); }
 
@@ -1276,7 +1331,7 @@ function boardView(c) {
     h += `<div class="board-card" data-pid="${p.id}">
       <div class="media" data-fv-label="${esc(p.topic || '')}" onclick="${media ? `openFullView(this,'${esc(p.topic || '')}')` : `$('bf-${p.id}').click()`}">${media || '<div class="empty"><span class="plus">+</span>Upload creative</div>'}${media ? `<button class="fv-expand" title="View full screen" onclick="event.stopPropagation();openFullView(this.parentElement,'${esc(p.topic || '')}')">&#x26F6;</button>` : ''}<div class="plat-icons">${platIcons(p.platforms)}</div><span class="badge status-badge ${STATUS_CLASS[p.status] || 'draft'}">${esc(p.status || 'Draft')}</span>${fbBadge}${media ? `<div class="upload-overlay"><button class="btn" onclick="event.stopPropagation();$('bf-${p.id}').click()">+ Add</button></div>` : ''}</div>
       <input type="file" id="bf-${p.id}" accept="image/*,video/*" multiple style="display:none" onchange="boardUpload('${p.id}',this)">
-      <div class="body"><h4>${esc(p.topic || 'Untitled')}</h4><div class="date">${hasSplitDates(p) ? 'Staggered: ' + postDates(p).map(shortD).join(', ') : fmtDate(p.date)} &middot; ${countCreatives(p)} creative${countCreatives(p) !== 1 ? 's' : ''}</div>${schedHTML(p)}
+      <div class="body"><h4>${esc(p.topic || 'Untitled')}</h4><div class="date">${hasSplitDates(p) ? 'Staggered: ' + postDates(p).map(shortD).join(', ') : fmtDate(p.date)} &middot; ${countCreatives(p)} creative${countCreatives(p) !== 1 ? 's' : ''}</div>${schedHTML(p)}${(() => { const cms = fb.comments || []; const open = cms.filter(x => !x.resolved); const last = open.length ? open[open.length - 1] : null; return last ? `<div class="cm-prev"><b>${esc(last.by || 'Client')}:</b> ${esc(last.t)}${open.length > 1 ? ` <b>(+${open.length - 1} more)</b>` : ''}</div>` : cms.length ? `<div class="cm-prev done">&#10003; ${cms.length} comment${cms.length !== 1 ? 's' : ''} actioned</div>` : ''; })()}
         ${last ? `<div class="last-fb"><strong>${esc(last.by || 'Client')}:</strong> ${esc((last.t || '').slice(0, 100))}${(last.t || '').length > 100 ? '…' : ''}</div>` : ''}
         <div class="actions"><button class="btn primary" onclick="editPost('${p.id}')">Open</button><select class="btn" style="flex:1.5" onchange="quickStatus('${p.id}',this.value)">${STATUSES.map(s => `<option ${s === p.status ? 'selected' : ''}>${s}</option>`).join('')}</select></div>
       </div></div>`;
@@ -1384,10 +1439,10 @@ function toggleReplyForm(id) { const f = $(id); if (!f) return; f.style.display 
 async function sendReply(pid, i, text) {
   text = (text || '').trim(); if (!text) return;
   let by = localStorage.getItem('rich_team_name'); if (!by) { by = prompt('Your name (shown to the client with your reply):', 'RICH'); if (!by) return; localStorage.setItem('rich_team_name', by); }
-  const c = getCal(); const p = getPost(c, pid); readForm(p); const fb = getFb(c, pid); const cm = fb.comments[i]; if (!cm) return;
+  const c = getCal(); const p = getPost(c, pid); if ($('postModal').classList.contains('show')) readForm(p); const fb = getFb(c, pid); const cm = fb.comments[i]; if (!cm) return;
   const reply = { by, t: text, d: new Date().toISOString() };
   cm.replies = cm.replies || []; cm.replies.push(reply);
-  editPost(pid);
+  afterFbChange(pid);
   const r = await internalOp({ op: 'reply', calId: c.id, postId: pid, key: { d: cm.d, by: cm.by, t: cm.t }, reply });
   if (r && r.ok === false) alert('Reply not saved. Check your connection and try again.');
 }
@@ -1401,7 +1456,7 @@ async function sendBriefReply(id, kind, i, text) {
   const r = await internalOp({ op: 'reply', calId: c.id, briefId: id, kind, key: { d: cm.d, by: cm.by, t: cm.t }, reply });
   if (r && r.ok === false) alert('Reply not saved. Check your connection and try again.');
 }
-function toggleResolve(pid, i) { const c = getCal(); const p = getPost(c, pid); readForm(p); const fb = getFb(c, pid); if (fb.comments[i]) fb.comments[i].resolved = !fb.comments[i].resolved; saveCalendars(); editPost(pid); }
+function toggleResolve(pid, i) { const c = getCal(); const p = getPost(c, pid); if ($('postModal').classList.contains('show')) readForm(p); const fb = getFb(c, pid); if (fb.comments[i]) fb.comments[i].resolved = !fb.comments[i].resolved; saveCalendars(); afterFbChange(pid); }
 function addTeamNote(pid) { const c = getCal(); const p = getPost(c, pid); const name = $('tnName').value.trim() || 'Team', text = $('tnText').value.trim(); if (!text) return; localStorage.setItem('rich_team_name', name); readForm(p); p.comments = p.comments || []; p.comments.push({ by: name, text, d: new Date().toISOString() }); saveCalendars(); editPost(pid); }
 function editTeamNote(pid, i) { const c = getCal(); const p = getPost(c, pid); const cm = p.comments[i]; const t = prompt('Edit note:', cm.text); if (t === null) return; readForm(p); if (t.trim()) cm.text = t.trim(); else p.comments.splice(i, 1); saveCalendars(); editPost(pid); }
 function deleteTeamNote(pid, i) { if (!confirm('Delete note?')) return; const c = getCal(); const p = getPost(c, pid); readForm(p); p.comments.splice(i, 1); saveCalendars(); editPost(pid); }
@@ -1788,6 +1843,29 @@ function unsentBarHTML(c) {
   return h;
 }
 function sendMonthForReview() { const c = getCal(); const y = viewMonth.getFullYear(), m = viewMonth.getMonth(); let n = 0; (c.posts || []).forEach(p => { if (inMonth(p, y, m) && unsentToClient(p)) { p.status = 'Ready for Review'; n++; } }); if (n) { saveCalendars(); renderCalView(); toast(n + ' post' + (n !== 1 ? 's' : '') + ' sent to the client for review.'); } }
+let fbShowDone = false, fbScope = 'all';
+function feedbackView(c) {
+  const y = viewMonth.getFullYear(), m = viewMonth.getMonth();
+  const items = (c.posts || []).map(p => ({ p, fb: getFb(c, p.id) })).filter(x => (x.fb.comments || []).length).filter(x => fbScope === 'all' || inMonth(x.p, y, m));
+  const open = items.filter(x => unresolved(x.fb) > 0); const list = fbShowDone ? items : open;
+  const latest = x => (x.fb.comments || []).reduce((t, cm) => cm.d > t ? cm.d : t, '');
+  list.sort((a, b) => latest(b).localeCompare(latest(a)));
+  const totalOpen = (c.posts || []).reduce((t, p) => t + unresolved(getFb(c, p.id)), 0);
+  let h = calToolbar(c);
+  h += `<div class="fb-tools"><span class="pill ${fbScope === 'all' ? 'on' : ''}" onclick="fbScope='all';renderCalView()">All months <b>${totalOpen}</b></span><span class="pill ${fbScope === 'month' ? 'on' : ''}" onclick="fbScope='month';renderCalView()">${MONTHS[m]} only</span><span style="flex:1"></span><span class="pill ${fbShowDone ? 'on' : ''}" onclick="fbShowDone=!fbShowDone;renderCalView()">${fbShowDone ? 'Hide actioned' : 'Show actioned'}</span></div>`;
+  if (!list.length) return h + `<div class="fb-empty">${open.length ? '' : 'No open client comments. '}${fbShowDone ? 'No comments at all here.' : 'Everything the client said has been actioned.'}</div>`;
+  h += '<div class="fb-inbox">';
+  list.forEach(({ p, fb }) => {
+    const media = mediaHTML(c.id, p, 'EN', p.cv, null, { prefix: 'fbi' }) || mediaHTML(c.id, p, 'AR', p.cv, null, { prefix: 'fbi' });
+    const plink = shareLink('post', p.id); const ds = decisionOf(p, fb);
+    const cms = (fb.comments || []).map((cm, i) => ({ cm, i })).filter(x => fbShowDone || !x.cm.resolved).reverse();
+    h += `<div class="fb-item"><div class="th" onclick="editPost('${p.id}')">${media || '<div class="nm">No creative</div>'}</div><div class="bd"><div class="top"><h4>${esc(p.topic || 'Untitled')}</h4><span class="meta">${fmtDate(p.date)} &middot; ${platIcons(p.platforms)}</span><span class="badge ${STATUS_CLASS[p.status] || 'draft'}">${esc(p.status || 'Draft')}</span>${ds === 'declined' ? '<span class="badge changes">Client wants changes</span>' : ds === 'approved' ? '<span class="badge approved">Client approved</span>' : ''}<button class="btn xs" onclick="editPost('${p.id}')">Open post</button></div>`;
+    cms.forEach(({ cm, i }) => { h += `<div class="comment ${cm.resolved ? 'resolved' : ''}"><div class="comment-avatar client">${(cm.by || '?')[0].toUpperCase()}</div><div class="comment-body"><div class="comment-head"><strong>${esc(cm.by || 'Client')}</strong>${(cm.replies || []).length ? '<span class="badge replied" style="font-size:9px">Replied</span>' : ''}<time>${fmtTime(cm.d)}</time><div class="comment-actions">${waBtn(cm, p.topic, plink)}<button onclick="toggleReplyForm('ibrf-${p.id}-${i}')">Reply</button><button class="fb-resolve ${cm.resolved ? 'done' : ''}" onclick="toggleResolve('${p.id}',${i})">${cm.resolved ? '&#10003; Actioned' : 'Mark actioned'}</button></div></div><div class="comment-text">${esc(cm.t)}</div>${repliesHTML(cm)}<div class="reply-form" id="ibrf-${p.id}-${i}" style="display:none"><input type="text" placeholder="Reply as RICH (the client sees this)" onkeydown="if(event.key==='Enter')sendReply('${p.id}',${i},this.value)"><button class="btn sm primary" onclick="sendReply('${p.id}',${i},this.previousElementSibling.value)">Send</button></div></div></div>`; });
+    h += '</div></div>';
+  });
+  return h + '</div>';
+}
+function afterFbChange(pid) { if ($('postModal').classList.contains('show')) editPost(pid); else renderCalView(); }
 function reportView(c) {
   const y = viewMonth.getFullYear(), m = viewMonth.getMonth(); const [py, pm] = prevMonth(y, m);
   const fbOf = p => getFb(c, p.id);
@@ -2076,7 +2154,7 @@ function clDayView(ds) { const posts = (clientData.posts || []).filter(p => plat
 function clientGate(id) {
   clientCalId = id;
   let saved = ''; try { saved = sessionStorage.getItem('rich_pin_' + id) || localStorage.getItem('rich_pin_' + id) || ''; } catch (e) { }
-  if (saved) { clientLoad(id, saved).then(d => { if (!d.error) { clientPin = saved; clientData = d; clientSig = JSON.stringify(d); try { clientSize = localStorage.getItem('rich_cl_sz') || 'm'; } catch (e) { } applyClientRoute(new URLSearchParams(location.search)); } else renderGate(); }); return; }
+  if (saved) { clientLoad(id, saved).then(d => { if (!d.error) { clientPin = saved; clientData = d; clientSig = JSON.stringify(d); outboxInject(); setTimeout(outboxFlush, 500); try { clientSize = localStorage.getItem('rich_cl_sz') || 'm'; } catch (e) { } applyClientRoute(new URLSearchParams(location.search)); } else renderGate(); }); return; }
   renderGate();
 }
 function renderGate() {
@@ -2090,7 +2168,7 @@ async function clientEnter() {
   const d = await clientLoad(clientCalId, pin);
   if (d.error === 'pin') { $('pinErr').textContent = 'That PIN is not correct. Please try again.'; return; }
   if (d.error) { $('pinErr').textContent = 'Calendar not found.'; return; }
-  clientPin = pin; clientData = d; clientSig = JSON.stringify(d); try { localStorage.setItem('rich_pin_' + clientCalId, pin); clientSize = localStorage.getItem('rich_cl_sz') || 'm'; } catch (e) { }
+  clientPin = pin; clientData = d; clientSig = JSON.stringify(d); outboxInject(); setTimeout(outboxFlush, 500); try { localStorage.setItem('rich_pin_' + clientCalId, pin); clientSize = localStorage.getItem('rich_cl_sz') || 'm'; } catch (e) { }
   applyClientRoute(new URLSearchParams(location.search));
 }
 
@@ -2123,7 +2201,7 @@ function renderClient() {
   const changes = allMonth.filter(p => decisionOf(p, p.feedback) === 'declined').length;
   const pending = allMonth.length - approved - changes;
   const creatives = allMonth.reduce((s, p) => s + countCreatives(p), 0);
-  let savedName = ''; try { savedName = localStorage.getItem('rich_cl_name') || ''; } catch (e) { }
+  const savedName = clName();
 
   let h = `<div class="cl-header"><img src="${LOGO}" alt="RICH"><span class="cl-badge">Client review</span><h1>${esc(c.name)}</h1><button class="btn sm" onclick="shareHere()" title="Copy a link to exactly this page">&#128279; Share</button></div><div class="cl-wrap">`;
   h += `<div class="cl-hero"><h2>${esc(c.name)}</h2><p>${esc(c.intro || 'Please review the content below. Approve what works, or request changes and tell us what to adjust.' + (c.briefsOn ? ' Need an ad? Send a brief: two concepts, then the final, in around 29 working hours when your feedback is quick.' : ''))}</p>
@@ -2174,7 +2252,8 @@ function renderClient() {
         const statusLabel = ds === 'approved' ? 'You approved this' : ds === 'declined' ? (fb.status === 'declined' ? 'You requested changes' : 'Changes requested') : CLIENT_STATUS_LABEL[p.status] || 'Awaiting your review';
         const statusCls = ds === 'approved' ? 'approved' : ds === 'declined' ? 'changes' : p.status === 'Revised' ? 'revised' : 'review';
         const plink = shareLink('post', p.id);
-        const comments = (fb.comments || []).map((cm, i) => `<div class="comment ${cm.resolved ? 'resolved' : ''}"><div class="comment-avatar client">${(cm.by || '?')[0].toUpperCase()}</div><div class="comment-body"><div class="comment-head"><strong>${esc(cm.by || 'You')}</strong>${cm.resolved ? '<span class="badge approved" style="font-size:9px">&#10003; Actioned by RICH</span>' : ''}${(cm.replies || []).length ? '<span class="badge replied" style="font-size:9px">RICH replied</span>' : ''}<time>${fmtTime(cm.d)}</time><div class="comment-actions">${waBtn(cm, p.topic, plink)}<button onclick="clEditComment('${p.id}',${i})">Edit</button><button class="del" onclick="clDeleteComment('${p.id}',${i})">Delete</button></div></div><div class="comment-text">${esc(cm.t)}</div>${repliesHTML(cm)}</div></div>`).join('');
+        const comments = (fb.comments || []).slice().map((cm, i) => ({ cm, i })).reverse().map(({ cm, i }) => `<div class="comment ${cm.resolved ? 'resolved' : ''} ${cm.pending ? 'pending' : ''} ${cm.failed ? 'failed' : ''}"><div class="comment-avatar client">${(cm.by || '?')[0].toUpperCase()}</div><div class="comment-body"><div class="comment-head"><strong>${esc(cm.by || 'You')}</strong>${cm.resolved ? '<span class="badge approved" style="font-size:9px">&#10003; Actioned by RICH</span>' : ''}${(cm.replies || []).length ? '<span class="badge replied" style="font-size:9px">RICH replied</span>' : ''}<time>${fmtTime(cm.d)}</time><div class="comment-actions">${waBtn(cm, p.topic, plink)}<button onclick="clEditComment('${p.id}',${i})">Edit</button><button class="del" onclick="clDeleteComment('${p.id}',${i})">Delete</button></div></div><div class="comment-text">${esc(cm.t)}</div>${repliesHTML(cm)}${cm.failed ? `<div class="dl failed">Not sent. <button onclick="clRetry('${p.id}')">Try again</button></div>` : cm.pending ? '<div class="dl pending">Sending to RICH&hellip;</div>' : cm.sent ? '<div class="dl ok">&#10003; Sent to RICH</div>' : ''}</div></div>`).join('');
+        const openN = (fb.comments || []).filter(cm => !cm.resolved).length;
         const nReplied = (fb.comments || []).filter(cm => (cm.replies || []).length).length; const nActioned = (fb.comments || []).filter(cm => cm.resolved).length;
         const replyBanner = nReplied ? `<div class="rich-replied" onclick="this.closest('.cl-card').classList.add('open')" style="cursor:pointer"><span class="n">${nReplied}</span>RICH has replied to your feedback${nActioned ? ` &middot; ${nActioned} actioned` : ''} &rarr;</div>` : nActioned ? `<div class="rich-replied" style="background:#dcfce7;color:#166534;border-color:#bbf7d0"><span class="n" style="background:#166534">${nActioned}</span>Your feedback has been actioned by RICH</div>` : '';
         h += `<div class="cl-card" id="cp-${p.id}">
@@ -2182,14 +2261,17 @@ function renderClient() {
           <div class="info"><div class="date-row"><div class="date-chip"><b>${d.getDate()}</b><span>${d.toLocaleDateString('en-GB', { month: 'short' })}</span></div><div style="min-width:0"><h4>${esc(p.topic || 'Untitled')}</h4><div class="sub">${d.toLocaleDateString('en-GB', clientTab === 'todo' ? { weekday: 'short', day: 'numeric', month: 'long' } : { weekday: 'long' })}${p.creativeType ? ' · ' + esc(p.creativeType) : ''} · ${countCreatives(p)} creative${countCreatives(p) !== 1 ? 's' : ''}</div>${schedHTML(p)}</div></div></div>
           ${replyBanner}<div class="status-row"><span class="badge ${statusCls}">${statusLabel}</span></div>
           <div class="decide"><button class="btn outline-green ${ds === 'approved' ? 'active' : ''}" onclick="clDecide('${p.id}','approved')">&#10003; Approve</button><button class="btn outline-amber ${ds === 'declined' ? 'active' : ''}" onclick="clDecide('${p.id}','declined')">Request changes</button></div>
-          <div class="feedback"><div class="fb-row"><input class="nm" id="nm-${p.id}" value="${esc(savedName)}" placeholder="Name" onchange="localStorage.setItem('rich_cl_name',this.value)"><input class="msg" id="msg-${p.id}" placeholder="What should we change?" onkeydown="if(event.key==='Enter')clComment('${p.id}')"><button class="btn primary" onclick="clComment('${p.id}')">Send</button></div></div>
-          <div class="expand" onclick="this.closest('.cl-card').classList.toggle('open')"><span class="arrow">&#9660;</span>${(fb.comments || []).length ? `${fb.comments.length} comment${fb.comments.length !== 1 ? 's' : ''} &amp; details` : 'Captions &amp; details'}</div>
+          <div class="fb-area">
+            <div class="fb-head">Your feedback to RICH ${(fb.comments || []).length ? `<span class="cnt">${fb.comments.length}</span>` : ''}${openN ? `<span class="cnt open-n" title="Waiting for RICH to action">${openN} open</span>` : ''}</div>
+            <div class="fb-list">${comments || '<div class="nocm">No comments yet. Anything you write here goes straight to the RICH team.</div>'}</div>
+            <div class="composer">${ds === 'declined' && !openN ? '<div class="ask">You requested changes. Tell us what to change below.</div>' : ''}<textarea id="msg-${p.id}" placeholder="Tell RICH what to change, or what you like. Be specific: slide 2, the headline, the music..." onkeydown="if(event.key==='Enter'&&!event.shiftKey){event.preventDefault();clComment('${p.id}')}" oninput="this.classList.remove('hint')">${esc(clDrafts[p.id] || '')}</textarea><div class="crow">${savedName ? `<span class="as">Commenting as <b>${esc(savedName)}</b><a onclick="clChangeName()">change</a></span>` : `<input class="nm" id="nm-${p.id}" placeholder="Your name (so RICH knows who said it)">`}<button class="btn primary" onclick="clComment('${p.id}')">Send feedback</button></div></div>
+          </div>
+          <div class="expand" onclick="this.closest('.cl-card').classList.toggle('open')"><span class="arrow">&#9660;</span>Captions &amp; details</div>
           <div class="detail"><div class="detail-inner">
             ${p.captionEN ? `<div class="sec"><h5>Caption (English)</h5><p>${esc(p.captionEN)}</p></div>` : ''}
             ${p.captionAR ? `<div class="sec"><h5>Caption (Arabic)</h5><p dir="rtl">${esc(p.captionAR)}</p></div>` : ''}
             ${arMedia ? `<div class="sec"><h5>Arabic creative</h5><div class="ar-box" onclick="openFullView(this,'Arabic')">${arMedia}</div></div>` : ''}
             ${(p.assets || []).filter(a => a.url).length ? `<div class="sec"><h5>Files</h5>${p.assets.filter(a => a.url).map(a => `<a href="${esc(a.url)}" target="_blank" class="btn xs" style="margin:2px">${esc(a.label || 'Open file')}</a>`).join('')}</div>` : ''}
-            <div class="sec"><h5>Your feedback</h5><div class="comments-box">${comments || '<div style="font-size:12px;color:var(--muted-2);font-style:italic">No comments yet.</div>'}</div></div>
           </div></div>
         </div>`;
       });
@@ -2202,8 +2284,28 @@ function renderClient() {
 }
 function clOpenPost(pid) { const p = (clientData.posts || []).find(x => x.id === pid); if (p && p.date) { clientMonth = new Date(p.date + 'T00:00:00'); clientMonth.setDate(1); } clientTab = 'review'; clientFilter = 'all'; renderClient(); setTimeout(() => { const el = $('cp-' + pid); if (el) { el.classList.add('open'); el?.scrollIntoView?.({ behavior: 'smooth', block: 'start' }); } }, 120); }
 function clientGo(k) { const [y, m] = k.split('-').map(Number); clientMonth = new Date(y, m - 1, 1); renderClient(); }
-async function clDecide(pid, s) { const p = clientData.posts.find(x => x.id === pid); p.feedback = p.feedback || { status: '', comments: [] }; const cur = decisionOf(p, p.feedback); p.feedback.status = cur === s ? '' : s; p.feedback.decidedAt = new Date().toISOString(); p.feedback.decidedBy = 'Client'; p.status = syncedPostStatus(p.status, p.feedback.status); renderClient(); await clientSend(pid, { status: p.feedback.status }); }
-async function clComment(pid) { const name = $('nm-' + pid).value.trim() || 'Client', t = $('msg-' + pid).value.trim(); if (!t) return; localStorage.setItem('rich_cl_name', name); const p = clientData.posts.find(x => x.id === pid); p.feedback = p.feedback || { status: '', comments: [] }; p.feedback.comments.push({ t, by: name, d: new Date().toISOString() }); renderClient(); await clientSend(pid, { comment: t, by: name }); }
+async function clDecide(pid, s) { const p = clientData.posts.find(x => x.id === pid); p.feedback = p.feedback || { status: '', comments: [] }; const cur = decisionOf(p, p.feedback); p.feedback.status = cur === s ? '' : s; p.feedback.decidedAt = new Date().toISOString(); p.feedback.decidedBy = 'Client'; p.status = syncedPostStatus(p.status, p.feedback.status); renderClient(); if (p.feedback.status === 'declined' && !(p.feedback.comments || []).some(cm => !cm.resolved)) setTimeout(() => clAskChanges(pid), 50); const ok = await clientSend(pid, { status: p.feedback.status }); if (!ok) { toast('Not saved. Check your connection and try again.'); } }
+function clName() { try { return (localStorage.getItem('rich_cl_name') || '').trim(); } catch (e) { return ''; } }
+function clSetName(v) { v = (v || '').trim(); if (!v) return; try { localStorage.setItem('rich_cl_name', v); } catch (e) { } renderClient(); }
+function clChangeName() { const n = prompt('Your name (shown to RICH with your comments):', clName()); if (n !== null) clSetName(n); }
+async function clComment(pid) {
+  const ta = $('msg-' + pid); const t = (ta ? ta.value : '').trim();
+  const nmEl = $('nm-' + pid); if (nmEl && nmEl.value.trim()) { try { localStorage.setItem('rich_cl_name', nmEl.value.trim()); } catch (e) { } }
+  const name = clName();
+  if (!t) { if (ta) { ta.classList.add('hint'); ta.focus(); ta.placeholder = 'Type your feedback here first'; } return; }
+  if (!name) { if (nmEl) { nmEl.focus(); nmEl.style.borderColor = '#ef4444'; } else { const n = prompt('Your name (shown to RICH with your comments):', ''); if (!n || !n.trim()) return; try { localStorage.setItem('rich_cl_name', n.trim()); } catch (e) { } } if (!clName()) return; }
+  const d = new Date().toISOString(); const cm = { t, by: clName(), d, pending: true };
+  const p = clientData.posts.find(x => x.id === pid); p.feedback = p.feedback || { status: '', comments: [] }; p.feedback.comments.push(cm);
+  outboxWrite([...outboxRead(), { postId: pid, t, by: cm.by, d }]);
+  clDrafts[pid] = ''; renderClient();
+  const ok = await clientSend(pid, { comment: t, by: cm.by, d });
+  if (ok) { outboxWrite(outboxRead().filter(x => x.d !== d)); delete cm.pending; cm.sent = true; } else { cm.failed = true; }
+  renderClient();
+  if (ok) setTimeout(() => { delete cm.sent; const el = document.querySelector(`#cp-${pid} .dl.ok`); if (el) el.style.display = 'none'; }, 6000);
+}
+function clRetry(pid) { const p = clientData.posts.find(x => x.id === pid); (p.feedback?.comments || []).forEach(cm => { if (cm.failed) { delete cm.failed; cm.pending = true; } }); renderClient(); outboxFlush(); }
+function clAskChanges(pid) { const ta = $('msg-' + pid); if (ta) { ta.classList.add('hint'); ta.placeholder = 'Tell RICH what to change'; ta.focus(); } }
+const clDrafts = {};
 async function clEditComment(pid, i) { const p = clientData.posts.find(x => x.id === pid); const cm = p.feedback.comments[i]; const t = prompt('Edit your comment:', cm.t); if (t === null) return; if (t.trim()) cm.t = t.trim(); else p.feedback.comments.splice(i, 1); renderClient(); await clientSend(pid, { replaceComments: p.feedback.comments }); }
 async function clDeleteComment(pid, i) { if (!confirm('Delete this comment?')) return; const p = clientData.posts.find(x => x.id === pid); p.feedback.comments.splice(i, 1); renderClient(); await clientSend(pid, { replaceComments: p.feedback.comments }); }
 

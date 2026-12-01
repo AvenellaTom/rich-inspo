@@ -111,7 +111,7 @@ export async function onRequest(context) {
       c.feedback=c.feedback||{}; c.feedback[b.postId]=c.feedback[b.postId]||{status:'',comments:[]};
       if (b.status!==undefined) { const fb=c.feedback[b.postId]; fb.status=b.status; fb.decidedAt=new Date().toISOString(); fb.decidedBy='Client'; const p=(c.posts||[]).find(x=>x.id===b.postId); if (p) p.status=syncStatus(p.status, b.status); }
       if (b.replaceComments) c.feedback[b.postId].comments = b.replaceComments;
-      else if (b.comment) c.feedback[b.postId].comments.push({ t:b.comment, by:b.by||'Client', d:new Date().toISOString(), replyTo:b.replyTo!==undefined?b.replyTo:undefined });
+      else if (b.comment) { const d=(typeof b.d==='string' && b.d) ? b.d : new Date().toISOString(); const list=c.feedback[b.postId].comments; if (!list.some(x=>x.d===d && x.t===b.comment)) list.push({ t:b.comment, by:b.by||'Client', d, replyTo:b.replyTo!==undefined?b.replyTo:undefined }); }
       await kv.put('calendars', JSON.stringify(cals)); await kv.put('calendars:rev', String(Date.now())); return json({ ok:true });
     }
 
